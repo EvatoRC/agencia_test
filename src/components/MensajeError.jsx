@@ -34,7 +34,7 @@ export default function MensajeError({ error, onReintentar, compacto = false }) 
   const puedeReintentar = onReintentar && error?.tipo !== 'no-encontrado'
 
   return (
-    <div className={`error ${compacto ? 'error-compacto' : ''}`} role="alert">
+    <div className={`error ${compacto ? 'error-compacto' : ''}`} role="alert" data-cy="mensaje-error">
       <h2>⚠️ {texto.titulo}</h2>
       <p className="error-detalle">
         {error?.message}
@@ -43,7 +43,7 @@ export default function MensajeError({ error, onReintentar, compacto = false }) 
       <p>{texto.ayuda}</p>
       <div className="acciones">
         {puedeReintentar && (
-          <button className="btn" onClick={onReintentar}>
+          <button className="btn" data-cy="reintentar" onClick={onReintentar}>
             🔄 Reintentar
           </button>
         )}

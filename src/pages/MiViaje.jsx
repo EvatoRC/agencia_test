@@ -52,7 +52,7 @@ export default function MiViaje() {
         <p>
           Tu viaje a <strong>{reserva.destino.ciudad}</strong> quedó reservado.
         </p>
-        <p className="codigo-reserva">{reserva.codigo}</p>
+        <p className="codigo-reserva" data-cy="codigo-reserva">{reserva.codigo}</p>
         <p className="texto-tenue">
           {reserva.pasajeros} {reserva.pasajeros === 1 ? 'pasajero' : 'pasajeros'}
           {reserva.hotel && ` · ${reserva.noches} noches`} · Total {formatoPrecio(reserva.total)}
@@ -145,7 +145,7 @@ export default function MiViaje() {
         <aside className="caja-precio">
           <label className="campo">
             Pasajeros
-            <select value={plan.pasajeros} onChange={(e) => cambiarPasajeros(Number(e.target.value))}>
+            <select data-cy="pasajeros" value={plan.pasajeros} onChange={(e) => cambiarPasajeros(Number(e.target.value))}>
               {opcionesPasajeros.map((n) => (
                 <option key={n} value={n}>
                   {n}
@@ -156,7 +156,7 @@ export default function MiViaje() {
           {plan.hotel && (
             <label className="campo">
               Noches
-              <select value={plan.noches} onChange={(e) => cambiarNoches(Number(e.target.value))}>
+              <select data-cy="noches" value={plan.noches} onChange={(e) => cambiarNoches(Number(e.target.value))}>
                 {opcionesNoches.map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -167,18 +167,18 @@ export default function MiViaje() {
           )}
           <p className="texto-tenue texto-chico">Habitaciones dobles: {habitaciones}</p>
 
-          <p className="total">
+          <p className="total" data-cy="total">
             Total estimado
             <span className="precio precio-grande">{formatoPrecio(totales.total)}</span>
           </p>
 
           {error && (
-            <p className="error error-compacto" role="alert">
+            <p className="error error-compacto" role="alert" data-cy="error-reserva">
               ⚠️ No se pudo reservar: {errorGraphQL(error).message}
             </p>
           )}
 
-          <button className="btn" onClick={reservar} disabled={reservando}>
+          <button className="btn" data-cy="reservar" onClick={reservar} disabled={reservando}>
             {reservando ? 'Reservando...' : 'Reservar viaje'}
           </button>
           <button className="btn btn-secundario" onClick={limpiar} disabled={reservando}>

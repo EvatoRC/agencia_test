@@ -26,7 +26,7 @@ export default function DestinoDetalle() {
 
       {error && <AvisoDatos {...vigencia} error={error} onReintentar={reintentar} que="los datos del destino" />}
 
-      <section className="cabecera-destino" style={{ background: destino.color }}>
+      <section className="cabecera-destino" data-cy="cabecera-destino" style={{ background: destino.color }}>
         <span className="cabecera-icono">{destino.icono}</span>
         <div>
           <p className="pais">

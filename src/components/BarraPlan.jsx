@@ -7,7 +7,7 @@ export default function BarraPlan({ destinoId }) {
   if (plan.destino?.id !== destinoId || (!plan.vuelo && !plan.hotel)) return null
 
   return (
-    <div className="barra-plan" role="status">
+    <div className="barra-plan" role="status" data-cy="barra-plan">
       <span>
         Tu viaje a <strong>{plan.destino.ciudad}</strong>: {plan.vuelo ? '✈️ vuelo elegido' : '✈️ falta vuelo'} ·{' '}
         {plan.hotel ? '🏨 hotel elegido' : '🏨 falta hotel'}

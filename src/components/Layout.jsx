@@ -11,7 +11,7 @@ export default function Layout() {
     <>
       <VolverArriba />
       <header className="header">
-        <NavLink to="/" className="logo">
+        <NavLink to="/" className="logo" data-cy="logo">
           ✈️ Rumbo Viajes
         </NavLink>
         <nav className="nav" aria-label="Navegación principal">
@@ -22,7 +22,7 @@ export default function Layout() {
           <NavLink to="/mi-viaje">
             Mi viaje
             {elegidos > 0 && (
-              <span className="contador-nav" aria-label={`${elegidos} elementos en el plan`}>
+              <span className="contador-nav" data-cy="contador-plan" aria-label={`${elegidos} elementos en el plan`}>
                 {elegidos}
               </span>
             )}

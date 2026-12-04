@@ -52,6 +52,7 @@ export default function Destinos() {
             <input
               type="search"
               className="buscador"
+              data-cy="buscador"
               placeholder="Buscar por ciudad, país o actividad..."
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
@@ -59,7 +60,7 @@ export default function Destinos() {
             />
             <div className="chips" role="group" aria-label="Filtrar por región">
               {regiones.map((r) => (
-                <button key={r} className={`chip ${region === r ? 'chip-activo' : ''}`} onClick={() => setRegion(r)}>
+                <button key={r} data-cy="filtro-region" className={`chip ${region === r ? 'chip-activo' : ''}`} onClick={() => setRegion(r)}>
                   {r}
                 </button>
               ))}

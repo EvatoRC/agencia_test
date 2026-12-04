@@ -56,7 +56,7 @@ export default function OpcionesViaje({ destino }) {
       <div className="filtros">
         <label>
           Ordenar por precio{' '}
-          <select value={filtros.orden} onChange={(e) => setFiltros({ ...filtros, orden: e.target.value })}>
+          <select data-cy="orden-precio" value={filtros.orden} onChange={(e) => setFiltros({ ...filtros, orden: e.target.value })}>
             <option value="menor">Menor a mayor</option>
             <option value="mayor">Mayor a menor</option>
           </select>
@@ -64,6 +64,7 @@ export default function OpcionesViaje({ destino }) {
         <label className="check">
           <input
             type="checkbox"
+            data-cy="solo-disponibles"
             checked={filtros.soloDisponibles}
             onChange={(e) => setFiltros({ ...filtros, soloDisponibles: e.target.checked })}
           />
@@ -79,7 +80,7 @@ export default function OpcionesViaje({ destino }) {
       )}
 
       <div className="columnas">
-        <div>
+        <div data-cy="lista-vuelos">
           <h2>✈️ Vuelos desde Santiago</h2>
           {vuelos.length === 0 ? (
             <p className="vacio">No hay vuelos {filtros.soloDisponibles ? 'con disponibilidad ' : ''}para este destino.</p>
@@ -95,7 +96,7 @@ export default function OpcionesViaje({ destino }) {
           )}
         </div>
 
-        <div>
+        <div data-cy="lista-hoteles">
           <h2>🏨 Hoteles</h2>
           {hoteles.length === 0 ? (
             <p className="vacio">No hay hoteles {filtros.soloDisponibles ? 'con disponibilidad ' : ''}para este destino.</p>

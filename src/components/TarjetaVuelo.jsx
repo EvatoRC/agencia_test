@@ -4,7 +4,9 @@ import { diasExtra, formatoFecha, formatoHora, formatoPrecio, textoEscalas } fro
 
 export default function TarjetaVuelo({ vuelo, seleccionado, onElegir }) {
   return (
-    <article className={`opcion ${seleccionado ? 'opcion-elegida' : ''} ${!vuelo.disponible ? 'opcion-agotada' : ''}`}>
+    <article
+      data-cy="opcion-vuelo"
+      className={`opcion ${seleccionado ? 'opcion-elegida' : ''} ${!vuelo.disponible ? 'opcion-agotada' : ''}`}>
       <div className="opcion-principal">
         <p className="opcion-titulo">
           {vuelo.aerolinea} <span className="texto-tenue">· {vuelo.numero}</span>
@@ -18,9 +20,9 @@ export default function TarjetaVuelo({ vuelo, seleccionado, onElegir }) {
         <Disponibilidad cantidad={vuelo.asientosDisponibles} unidad="asientos" />
       </div>
       <div className="opcion-lateral">
-        <p className="precio">{formatoPrecio(vuelo.precio)}</p>
+        <p className="precio" data-cy="precio">{formatoPrecio(vuelo.precio)}</p>
         <p className="texto-tenue texto-chico">por pasajero</p>
-        <button className="btn btn-chico" onClick={() => onElegir(vuelo)} disabled={!vuelo.disponible || seleccionado}>
+        <button className="btn btn-chico" data-cy="elegir" onClick={() => onElegir(vuelo)} disabled={!vuelo.disponible || seleccionado}>
           {seleccionado ? '✓ Elegido' : 'Elegir'}
         </button>
         <Link to={`/vuelos/${vuelo.id}`} className="enlace-detalle">

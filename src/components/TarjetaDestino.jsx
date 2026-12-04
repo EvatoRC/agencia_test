@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 
 export default function TarjetaDestino({ destino }) {
   return (
-    <Link to={`/destinos/${destino.id}`} className="tarjeta tarjeta-destino">
+    <Link to={`/destinos/${destino.id}`} className="tarjeta tarjeta-destino" data-cy="tarjeta-destino">
       <div className="banda" style={{ background: destino.color }}>
         <span className="banda-icono">{destino.icono}</span>
       </div>

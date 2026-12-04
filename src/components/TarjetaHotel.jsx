@@ -5,7 +5,9 @@ import { formatoPrecio } from '../utils/formato'
 
 export default function TarjetaHotel({ hotel, seleccionado, onElegir }) {
   return (
-    <article className={`opcion ${seleccionado ? 'opcion-elegida' : ''} ${!hotel.disponible ? 'opcion-agotada' : ''}`}>
+    <article
+      data-cy="opcion-hotel"
+      className={`opcion ${seleccionado ? 'opcion-elegida' : ''} ${!hotel.disponible ? 'opcion-agotada' : ''}`}>
       <div className="opcion-principal">
         <p className="opcion-titulo">{hotel.nombre}</p>
         <Estrellas cantidad={hotel.estrellas} />
@@ -13,9 +15,9 @@ export default function TarjetaHotel({ hotel, seleccionado, onElegir }) {
         <Disponibilidad cantidad={hotel.habitacionesDisponibles} unidad="habitaciones" />
       </div>
       <div className="opcion-lateral">
-        <p className="precio">{formatoPrecio(hotel.precioNoche)}</p>
+        <p className="precio" data-cy="precio">{formatoPrecio(hotel.precioNoche)}</p>
         <p className="texto-tenue texto-chico">por noche</p>
-        <button className="btn btn-chico" onClick={() => onElegir(hotel)} disabled={!hotel.disponible || seleccionado}>
+        <button className="btn btn-chico" data-cy="elegir" onClick={() => onElegir(hotel)} disabled={!hotel.disponible || seleccionado}>
           {seleccionado ? '✓ Elegido' : 'Elegir'}
         </button>
         <Link to={`/hoteles/${hotel.id}`} className="enlace-detalle">

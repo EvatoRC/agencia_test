@@ -10,12 +10,12 @@ export default function AvisoDatos({ fecha, origen, error, actualizando, onReint
   if (error && !actualizando) {
     const fuente = origen === 'respaldo' ? 'la última copia guardada' : 'la última consulta exitosa'
     return (
-      <div className="aviso aviso-datos" role="status">
+      <div className="aviso aviso-datos" role="status" data-cy="aviso-datos">
         <span>
           ⚠️ No pudimos actualizar {que} ({error.message}). Lo que ves es {fuente}, de{' '}
           <strong>{formatoMomento(fecha)}</strong>, y podría no estar al día.
         </span>
-        <button className="btn btn-chico" onClick={onReintentar}>
+        <button className="btn btn-chico" data-cy="reintentar" onClick={onReintentar}>
           🔄 Reintentar
         </button>
       </div>

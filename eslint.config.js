@@ -24,9 +24,16 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.browser, ...globals.jest } },
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  // Pruebas E2E: funciones globales de Cypress (cy, Cypress) y de Mocha (describe, it, beforeEach)
+  {
+    files: ['cypress/**/*.js'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.mocha, cy: 'readonly', Cypress: 'readonly', expect: 'readonly' },
+    },
+  },
   // Archivos de configuración que corren en Node
   {
-    files: ['babel.config.cjs', 'jest.config.js'],
+    files: ['babel.config.cjs', 'jest.config.js', 'cypress.config.js'],
     languageOptions: { globals: globals.node },
   },
 ])
