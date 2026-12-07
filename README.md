@@ -7,7 +7,6 @@ El backend está simulado con **MSW (Mock Service Worker)**, que atiende dos API
 - **REST** → destinos (país, región, descripción y actividades populares)
 - **GraphQL** → vuelos, hoteles y reservas, consumidas con **Apollo Client**
 
-🔗 **Sitio publicado:** https://evatorc.github.io/agencia_test/
 
 ## Funcionalidades
 
@@ -176,11 +175,3 @@ npm run lint
 ```
 
 Revisa la aplicación, las pruebas de Jest, las de Cypress y los archivos de configuración, con las reglas recomendadas de JavaScript y de React Hooks.
-
-## Publicación
-
-```bash
-npm run deploy
-```
-
-Luego, en GitHub: **Settings → Pages → Branch: `gh-pages` / `(root)`**.
